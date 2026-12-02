@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkilledTradesBC Messaging Demo (Tykans)</title>
+<style>
+  :root {
+    --brand: #6A1B9A;
+    --brand-dark: #4A126C;
+    --accent: #F2A900;
+    --ink: #1F2430;
+    --muted: #5B6270;
+    --bg: #F6F4F9;
+    --card: #FFFFFF;
+    --line: #E4DFEC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  .demo-banner {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    padding: 8px 16px;
+    letter-spacing: .2px;
+  }
+  .demo-banner strong { color: var(--accent); }
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .wordmark .mark {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    display: grid; place-items: center;
+    color: #fff; font-size: 16px; font-weight: 800;
+  }
+  .wordmark small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+  }
+  nav ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: 22px; flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  nav a:hover { color: var(--brand); }
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(242,169,0,.25), transparent 40%),
+      linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    color: #fff;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 72px 24px 80px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; }
+  .hero p { font-size: 18px; opacity: .92; margin: 0 0 28px; max-width: 560px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 0; cursor: pointer;
+    font: inherit; font-weight: 700; font-size: 16px;
+    padding: 14px 24px; border-radius: 999px;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--ink); }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); margin-left: 10px; }
+  .hero-card {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-card h3 { margin: 0 0 12px; font-size: 18px; }
+  .bubble {
+    background: #fff; color: var(--ink);
+    border-radius: 14px 14px 14px 4px;
+    padding: 10px 14px; margin: 10px 0; font-size: 14px; max-width: 90%;
+  }
+  .bubble.me {
+    background: var(--accent); margin-left: auto;
+    border-radius: 14px 14px 4px 14px;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
+  .section-title { font-size: 28px; margin: 0 0 8px; }
+  .section-sub { color: var(--muted); margin: 0 0 28px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(74,18,108,.12); }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #F1E7F7; color: var(--brand);
+    display: grid; place-items: center; font-size: 22px; margin-bottom: 14px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .card a { color: var(--brand); font-weight: 700; text-decoration: none; font-size: 14px; }
+  .help {
+    margin-top: 56px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .help h2 { margin: 0 0 10px; }
+  .help ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .help li { margin: 6px 0; }
+  .help-actions { text-align: center; }
+  .help-actions .btn-primary { background: var(--brand); color: #fff; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  footer {
+    background: var(--ink); color: #C9CDD6;
+    margin-top: 40px;
+  }
+  .foot {
+    max-width: 1120px; margin: 0 auto; padding: 28px 24px;
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    font-size: 14px;
+  }
+  /* Secure verification popup */
+  .vf-overlay {
+    position: fixed; inset: 0;
+    background: rgba(20, 16, 30, .55);
+    display: none; align-items: center; justify-content: center;
+    z-index: 2147483000; padding: 16px;
+  }
+  .vf-overlay.open { display: flex; }
+  .vf-box {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.3); overflow: hidden;
+  }
+  .vf-head {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    color: #fff; padding: 18px 22px;
+  }
+  .vf-head h3 { margin: 0; font-size: 19px; }
+  .vf-head p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+  .vf-body { padding: 20px 22px 22px; }
+  .vf-body label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+  .vf-body input {
+    width: 100%; font: inherit; font-size: 16px;
+    padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px;
+  }
+  .vf-body input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+  .vf-error { color: #B3261E; font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .vf-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .vf-actions button {
+    flex: 1; font: inherit; font-weight: 700; padding: 12px; border-radius: 10px; cursor: pointer;
+  }
+  .vf-submit { background: var(--brand); color: #fff; border: 0; }
+  .vf-cancel { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .vf-lock { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+  @media (max-width: 900px) {
+    .hero-inner, .help { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 34px; }
+    nav ul { display: none; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .btn-ghost { margin: 12px 0 0; }
+  }
+</style>
+
+<!-- Genesys Cloud Web Messenger deployment (STBC Web Demo) -->
+<script type="text/javascript" charset="utf-8">
+  (function (g, e, n, es, ys) {
+    g['_genesysJs'] = e;
+    g[e] = g[e] || function () {
+      (g[e].q = g[e].q || []).push(arguments)
+    };
+    g[e].t = 1 * new Date();
+    g[e].c = es;
+    ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8'; document.head.appendChild(ys);
+  })(window, 'Genesys', 'https://apps.cac1.pure.cloud/genesys-bootstrap/genesys.min.js', {
+    environment: 'prod-cac1',
+    deploymentId: '23509bff-1b9c-455e-97ae-0978a9da38b1'
+  });
+</script>
+</head>
+<body>
+
+<div class="demo-banner">
+  <strong>Demo site</strong> built by Tykans for the SkilledTradesBC RFP demonstration. Not the official SkilledTradesBC website. All data is synthetic.
+</div>
+
+<header>
+  <div class="nav">
+    <a class="wordmark" href="#">
+      <span class="mark">ST</span>
+      <span>SkilledTradesBC <small>Messaging demo</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Apprenticeship</a></li>
+        <li><a href="#services">Certification</a></li>
+        <li><a href="#services">Exams</a></li>
+        <li><a href="#services">Portal help</a></li>
+        <li><a href="#help">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Questions about your apprenticeship or certification?</h1>
+      <p>Chat with our virtual assistant any time. It can answer common questions, check your registration once you're verified, and connect you with a Customer Service representative when you need one.</p>
+      <button class="btn btn-primary" onclick="openChat()">💬 Chat with us</button>
+      <a class="btn btn-ghost" href="#services">Browse topics</a>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <h3>Try asking</h3>
+      <div class="bubble me">My apprenticeship registration still says pending. Why?</div>
+      <div class="bubble">I can help with that. First, I need to verify your identity.</div>
+      <div class="bubble me">How do I book my certification exam?</div>
+      <div class="bubble">Here's how exam booking works…</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h2 class="section-title" id="services">How can we help?</h2>
+  <p class="section-sub">Pick a topic, or open the chat and ask in your own words.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🛠️</div>
+      <h3>Apprenticeship</h3>
+      <p>Registering as an apprentice, changing sponsors, training hours and technical training.</p>
+      <a href="#" onclick="openChat(); return false;">Ask about apprenticeship →</a>
+    </div>
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>Certification</h3>
+      <p>Completing your trade, certificates, challenging a certification and Red Seal.</p>
+      <a href="#" onclick="openChat(); return false;">Ask about certification →</a>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Exams</h3>
+      <p>Booking, rescheduling, results, rewrites and exam accommodations.</p>
+      <a href="#" onclick="openChat(); return false;">Ask about exams →</a>
+    </div>
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>Portal help</h3>
+      <p>Portal invitations, sign-in problems, password resets and updating your details.</p>
+      <a href="#" onclick="openChat(); return false;">Ask about the Portal →</a>
+    </div>
+  </div>
+
+  <section class="help" id="help">
+    <div>
+      <h2>Talk to us</h2>
+      <ul>
+        <li>The virtual assistant answers common questions straight away.</li>
+        <li>For your own record, it verifies your identity first.</li>
+        <li>Need a person? Ask for an agent and the conversation is passed on with everything you've already said.</li>
+      </ul>
+    </div>
+    <div class="help-actions">
+      <button class="btn btn-primary" onclick="openChat()">💬 Start a chat</button>
+      <p class="note">You'll be asked to verify yourself first (optional), so we can check your own record.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>Demo page by Tykans · SkilledTradesBC RFP demonstration · December 2026</span>
+    <span>Not affiliated with the official SkilledTradesBC website</span>
+  </div>
+</footer>
+
+<!-- Secure verification popup (opened when the bot asks for it) -->
+<div class="vf-overlay" id="vfOverlay" role="dialog" aria-modal="true" aria-labelledby="vfTitle">
+  <div class="vf-box">
+    <div class="vf-head">
+      <h3 id="vfTitle">🔒 Verify yourself before chatting (optional)</h3>
+      <p>So our assistant can check your own record. Your details are never typed into the conversation.</p>
+    </div>
+    <form class="vf-body" id="vfForm" autocomplete="off" novalidate>
+      <label for="vfId">SkilledTradesBC ID</label>
+      <input id="vfId" inputmode="numeric" maxlength="6" placeholder="6 digits" required>
+      <label for="vfDob">Date of birth</label>
+      <input id="vfDob" type="date" required>
+      <div class="vf-error" id="vfError"></div>
+      <div class="vf-actions">
+        <button type="button" class="vf-cancel" onclick="skipVerify()">Skip</button>
+        <button type="submit" class="vf-submit" id="vfSubmit">Start chat</button>
+      </div>
+      <div class="vf-lock">Demo only: synthetic data. Try 900417 / 1999-03-14.</div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Page buttons open the pre-chat verification panel first.
+  function openChat() {
+    openVerifyForm();
+  }
+
+  function openMessenger() {
+    try {
+      Genesys("command", "Messenger.open");
+    } catch (e) {
+      alert("The chat is still loading. Please try again in a moment.");
+    }
+  }
+
+  // ---- Pre-chat verification panel ----
+  function openVerifyForm() {
+    document.getElementById("vfError").textContent = "";
+    document.getElementById("vfId").value = "";
+    document.getElementById("vfDob").value = "";
+    document.getElementById("vfSubmit").disabled = false;
+    document.getElementById("vfOverlay").classList.add("open");
+    setTimeout(function () { document.getElementById("vfId").focus(); }, 50);
+  }
+
+  function closeVerifyForm() {
+    document.getElementById("vfOverlay").classList.remove("open");
+  }
+
+  // Stores the ID and date of birth (YYYY-MM-DD) as custom attributes BEFORE the chat starts,
+  // so they travel with the first message. Then opens the Messenger.
+  // Genesys only reads them with the FIRST message of a conversation, so any earlier conversation
+  // is cleared first (needs "clear conversation" allowed in the Messenger configuration).
+  function submitVerify(id, dob) {
+    function setAndOpen() {
+      Genesys("command", "Database.set",
+        { messaging: { customAttributes: { stbc_chat_id: id, stbc_chat_dob: dob } } },
+        function () {
+          console.log("Pre-chat details set");
+          closeVerifyForm();
+          document.getElementById("vfSubmit").disabled = false;
+          openMessenger();
+        },
+        function (err) {
+          console.error("Database.set failed", err);
+          document.getElementById("vfError").textContent = "Something went wrong. Please try again.";
+          document.getElementById("vfSubmit").disabled = false;
+        });
+    }
+    clearThen(setAndOpen);
+  }
+
+  // Clears any earlier conversation, then runs next() exactly once. Genesys may never answer the clear
+  // command when there's no conversation to clear, so next() also runs after 1.5 seconds regardless.
+  function clearThen(next) {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      next();
+    }
+    try {
+      Genesys("command", "MessagingService.clearConversation", {},
+        function () { console.log("Old conversation cleared"); go(); },
+        function (err) { console.log("Nothing to clear", err); go(); });
+    } catch (e) {
+      go();
+    }
+    setTimeout(go, 1500);
+  }
+
+  // Skipping verification also starts a fresh conversation, with the details blanked,
+  // so values from an earlier verified chat are never reused.
+  function skipVerify() {
+    closeVerifyForm();
+    function blankAndOpen() {
+      Genesys("command", "Database.set",
+        { messaging: { customAttributes: { stbc_chat_id: "", stbc_chat_dob: "" } } },
+        openMessenger, openMessenger);
+    }
+    clearThen(blankAndOpen);
+  }
+
+  document.getElementById("vfForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var id = document.getElementById("vfId").value.trim();
+    var dob = document.getElementById("vfDob").value; // date inputs give YYYY-MM-DD
+    var err = document.getElementById("vfError");
+    if (!/^\d{6}$/.test(id)) { err.textContent = "Please enter your 6-digit SkilledTradesBC ID."; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) { err.textContent = "Please enter your date of birth."; return; }
+    err.textContent = "";
+    document.getElementById("vfSubmit").disabled = true;
+    submitVerify(id, dob);
+  });
+
+  // The page's own buttons are the only way into the chat, so the verification panel always comes first:
+  // hide the Messenger's corner launcher as soon as it's ready.
+  // Hide it whenever it could appear: when it loads, when the Messenger is ready and after the chat window closes.
+  function hideLauncher() {
+    Genesys("command", "Launcher.hide", {},
+      function () { console.log("Launcher hidden"); },
+      function (err) { console.warn("Launcher.hide failed", err); });
+  }
+  Genesys("subscribe", "Launcher.ready", hideLauncher);
+  Genesys("subscribe", "Messenger.ready", hideLauncher);
+  Genesys("subscribe", "Messenger.closed", hideLauncher);
+  document.getElementById("vfOverlay").addEventListener("click", function (e) {
+    if (e.target === this) closeVerifyForm();
+  });
+
+</script>
+</body>
+</html>
